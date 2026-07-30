@@ -210,40 +210,45 @@ python main_infer.py \
   --log_dir logs/quantum_cone/science
 ```
 
+
 ---
 
-### Dataset — food
+### Dataset — psychology
 
 ```bash
 # Train
 python main.py \
-  --dataset food \
+  --dataset psychology \
   --device cuda \
   --state_dim 32 \
   --state_rank 8 \
   --fidelity_power 3.0 \
   --eta 0.5 \
+  --lambda_pur 0.5 \
   --temperature 0.07 \
-  --epochs 120 \
-  --batch_size 8 \
-  --accum_steps 8 \
-  --n_negatives 40 \
-  --bert_unfreeze_layers 6 \
-  --bert_lr 1e-6 \
-  --lr 3e-4 \
-  --eval_every 2 \
+  --epochs 100 \
+  --batch_size 16 \
+  --accum_steps 16 \
+  --n_negatives 64 \
+  --bert_unfreeze_layers 12 \
+  --bert_lr 2e-6 \
+  --lr 1e-4 \
+  --eval_every 1 \
   --patience 20 \
-  --log_dir logs/quantum_cone/food
+  --log_dir logs/quantum_cone/psychology
 
 # Inference
 python main_infer.py \
-  --dataset food \
+  --dataset psychology \
   --device cuda \
   --state_dim 32 \
   --state_rank 8 \
-  --bert_unfreeze_layers 6 \
-  --ckpt logs/quantum_cone/food/food_best.pt \
-  --log_dir logs/quantum_cone/food
+  --fidelity_power 3.0 \
+  --eta 0.5 \
+  --lambda_pur 0.5 \
+  --bert_unfreeze_layers 12 \
+  --ckpt logs/quantum_cone/psychology/psychology_best.pt \
+  --log_dir logs/quantum_cone/psychology
 ```
 
 ---
@@ -392,33 +397,33 @@ python main_infer.py \
 
 ---
 
-### Dataset — food
+### Dataset — psychology
 
 ```bash
 # Train
 python main.py \
-  --dataset food \
+  --dataset psychology \
   --device cuda \
   --hyp_dim 128 \
-  --epochs 120 \
-  --batch_size 8 \
+  --epochs 100 \
+  --batch_size 16 \
   --accum_steps 16 \
   --n_negatives 64 \
-  --bert_unfreeze_layers 6 \
+  --bert_unfreeze_layers 12 \
   --bert_lr 2e-6 \
   --lr 3e-4 \
   --warmup_epochs 9999 \
-  --eval_every 2 \
-  --log_dir logs/hyperbolic/food
+  --eval_every 1 \
+  --log_dir logs/hyperbolic/psychology
 
 # Inference
 python main_infer.py \
-  --dataset food \
+  --dataset psychology \
   --device cuda \
   --hyp_dim 128 \
   --bert_unfreeze_layers 6 \
-  --ckpt logs/hyperbolic/food/food_best.pt \
-  --log_dir logs/hyperbolic/food
+  --ckpt logs/hyperbolic/psychology/psychology_best.pt \
+  --log_dir logs/hyperbolic/psychology
 ```
 
 ---
