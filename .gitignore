@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pt
+*.pth
+logs/
+data/
+*.jsonl
+*.log
+.DS_Store
