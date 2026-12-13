@@ -2,25 +2,25 @@
 main.py — Entry point for Hyperbolic Curved Cone prototype.
 
 Run from INSIDE src_hyper/:
-  python main.py --dataset food --epochs 50 --hyp_dim 128 --device cuda
+  python main.py --dataset science --epochs 50 --hyp_dim 128 --device cuda
 
-Run from PARENT directory (ip_taxo/):
-  python -m src_hyper.main --dataset food --epochs 50 --hyp_dim 128 --device cuda
+Run from PARENT directory (/):
+  python -m src_hyperbolic.main --dataset science --epochs 50 --hyp_dim 128 --device cuda
 """
 import argparse
 import os
 
 try:
-    # Module mode: python -m src_hyper.main (run from parent dir)
+    # Module mode: python -m src_hyperbolic.main (run from parent dir)
     from .config  import Config
     from .trainer import train
 except ImportError:
-    # Script mode: python main.py (run from inside src_hyper/)
+    # Script mode: python main.py (run from inside src_hyperbolic/)
     # Insert parent dir so Python sees the full src_hyper package
     import sys
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    from src_hyper.config  import Config
-    from src_hyper.trainer import train
+    from src_hyperbolic.config  import Config
+    from src_hyperbolic.trainer import train
 
 
 def parse_args() -> Config:

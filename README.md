@@ -1,25 +1,26 @@
-# Taxonomy Expansion — Replication Guide
+# DGTE: Depth-Aware Geometry Learning for Self-Supervised Taxonomy Expansion
 
-Two geometry-based models for **taxonomy expansion** (predicting where new terms attach in an existing concept hierarchy):
+Official codebase for **DGTE** (*Depth-Aware Geometry Learning for Self-Supervised Taxonomy Expansion*), a unified self-supervised taxonomy expansion framework that learns hierarchy-aware cone geometries and relative parent–child depth ordering in both quantum and hyperbolic spaces.
 
-| Model | Folder | Core idea |
-|---|---|---|
-| **Quantum Cone** | `src-quantum/` | Density-matrix fidelity scoring in a quantum Hilbert space |
-| **Hyperbolic Cone** | `src-hyperbolic/` | Curved cone scoring on the Poincaré ball (hyperbolic geometry) |
+| Variant | Paper Alias | Folder | Core Idea |
+|---|---|---|---|
+| **DGTE-Quantum** | `DGTE-Q` | `src_quantum/` | Density-matrix quantum fidelity (`F(ρ_p, ρ_q)^λ`) paired with a learned depth-ordering head in Hilbert space |
+| **DGTE-Hyperbolic** | `DGTE-H` | `src_hyperbolic/` | Learnable curved cone geometry on the Poincaré ball combining hyperbolic proximity, curvature-aware directional consistency, cone containment, and depth ordering |
 
-Both share the same datasets, data utilities, evaluation metrics, and BERT encoder backbone.
+Both variants share the same BERT encoder (`bert-base-uncased`), multi-parent InfoNCE contrastive objective with 50/50 hard and random negative sampling, 80:10:10 leaf-node dataset splits, and evaluation metrics.
 
 ---
 
 ## Table of Contents
 
 1. [Setup](#setup)
-2. [Data Preparation](#data-preparation)
+2. [Benchmark Datasets & Data Preparation](#benchmark-datasets--data-preparation)
 3. [Output Files](#output-files)
 4. [Parameter Reference](#parameter-reference)
-5. [Quantum Cone — Commands per Dataset](#quantum-cone--commands-per-dataset)
-6. [Hyperbolic Cone — Commands per Dataset](#hyperbolic-cone--commands-per-dataset)
+5. [DGTE-Quantum — Commands per Dataset](#dgte-quantum--commands-per-dataset)
+6. [DGTE-Hyperbolic — Commands per Dataset](#dgte-hyperbolic--commands-per-dataset)
 7. [Resuming Training from a Checkpoint](#resuming-training-from-a-checkpoint)
+8. [How Inference Works](#how-inference-works)
 
 ---
 
@@ -29,19 +30,35 @@ Both share the same datasets, data utilities, evaluation metrics, and BERT encod
 pip install torch transformers networkx
 ```
 
-Place your data under `src-quantum/data/` and `src-hyperbolic/data/` respectively (both models share the same dataset format).
+Place your data under `src_quantum/data/` and `src_hyperbolic/data/` respectively (both models share the same dataset format).
+
+**BERT backbone:** `bert_model` defaults to the relative path `models/bert-base-uncased` (resolved from the repository root, i.e. `<repo_root>/models/bert-base-uncased`). Before running, download and save `bert-base-uncased` there from the repository root (or pass `--bert_model bert-base-uncased`):
+
+```bash
+python -c "from transformers import AutoTokenizer, AutoModel; AutoTokenizer.from_pretrained('bert-base-uncased').save_pretrained('models/bert-base-uncased'); AutoModel.from_pretrained('bert-base-uncased').save_pretrained('models/bert-base-uncased')"
+```
 
 **Run all commands from inside the model folder:**
 
 ```bash
-cd src-quantum/
+cd src_quantum/
 # or
-cd src-hyperbolic/
+cd src_hyperbolic/
 ```
 
 ---
 
-## Data Preparation
+## Benchmark Datasets & Data Preparation
+
+DGTE is evaluated on five benchmark taxonomies using an 80:10:10 strict leaf-node split (80% seed taxonomy, 10% validation leaves, 10% test leaves):
+
+| CLI `--dataset` | Paper Benchmark | Nodes (`\|N\|`) | Edges (`\|E\|`) | Depth (`\|D\|`) |
+|---|---|---|---|---|
+| `environment` | SemEval-Env | 261 | 261 | 6 |
+| `science` | SemEval-Sci | 429 | 452 | 8 |
+| `mesh` | MeSH | 9,710 | 10,498 | 10 |
+| `psychology` | MAG-PSY-WIKI | 10,671 | 14,080 | 6 |
+| `wordnet` | WordNet (114 sub-taxonomies, avg.) | 20.5 | 19.5 | 3 |
 
 Before training on a dataset for the first time, generate the train/val/test splits:
 
@@ -49,7 +66,7 @@ Before training on a dataset for the first time, generate the train/val/test spl
 python dataset_split.py --dataset <name> --force
 ```
 
-Replace `<name>` with one of: `science`, `environment`, `food`, `psychology`, `mesh`, `wordnet`.
+Replace `<name>` with one of: `science`, `environment`, `psychology`, `mesh`, `wordnet`.
 
 This creates split files under `data/<name>/` used by the training loop.
 
@@ -63,7 +80,7 @@ This creates split files under `data/<name>/` used by the training loop.
 |---|---|---|
 | `<dataset>_best.pt` | `<log_dir>/` | Best checkpoint by Val MRR |
 | `<dataset>_best_r1.pt` | `<log_dir>/` | Best checkpoint by Val R@1 |
-| `<dataset>_run.jsonl` | `<log_dir>/` | Per-epoch metrics log (MR, MRR, R@1/5/10, Hit@k, P@k) |
+| `<dataset>_run.jsonl` | `<log_dir>/` | Per-epoch metrics log (MR, MRR, R@1/5/10, Hit@k, P@k; plus WuP@1 in `src_quantum`) |
 
 ### Inference
 
@@ -94,12 +111,12 @@ Each key is a query term; the value is `"gold_parent(s) : rank1_pred, rank2_pred
 
 | Parameter | Description |
 |---|---|
-| `--dataset` | Dataset name: `science`, `environment`, `food`, `psychology`, `mesh`, `wordnet` |
+| `--dataset` | Dataset name: `science`, `environment`, `psychology`, `mesh`, `wordnet` |
 | `--device` | `cuda` or `cpu` |
 | `--epochs` | Total training epochs |
 | `--batch_size` | Mini-batch size (number of edges per step before accumulation) |
 | `--accum_steps` | Gradient accumulation steps. Effective batch = `batch_size × accum_steps` |
-| `--n_negatives` | Hard negatives sampled per positive edge in InfoNCE loss |
+| `--n_negatives` | Balanced 50/50 hard and random negatives sampled per positive edge in InfoNCE loss |
 | `--bert_unfreeze_layers` | Number of BERT transformer layers to fine-tune (0 = fully frozen) |
 | `--bert_lr` | Learning rate for unfrozen BERT layers (typically 10× smaller than head LR) |
 | `--lr` | Learning rate for projection heads and geometry parameters |
@@ -109,34 +126,34 @@ Each key is a query term; the value is `"gold_parent(s) : rank1_pred, rank2_pred
 | `--load` | *(Training only)* Path to an existing `.pt` checkpoint to resume from |
 | `--ckpt` | *(Inference only)* Path to the `.pt` checkpoint to load for inference |
 
-### Quantum Cone specific
+### DGTE-Quantum specific (`src_quantum/`)
 
 | Parameter | Description |
 |---|---|
-| `--state_dim` | Hilbert space dimension `d`. Density matrix is `d×d`. Larger = more expressive but slower |
-| `--state_rank` | Low-rank factor `r` for the Cholesky parameterization `ρ = LL†/tr(LL†)`. Controls mixed-state capacity |
-| `--fidelity_power` | Exponent applied to quantum fidelity: `score = F(ρ_parent, ρ_child)^p`. Higher = sharper discrimination |
-| `--eta` | Weight of the depth-ordering term in the score function |
-| `--lambda_pur` | Weight of the purity-ordering term (child should be purer than parent) |
-| `--temperature` | InfoNCE softmax temperature τ. Lower = harder contrastive task |
+| `--state_dim` | Hilbert space dimension `d`. Density matrix is `d×d` |
+| `--state_rank` | Low-rank factor `r` for `ρ = LLᵀ / tr(LLᵀ)` |
+| `--fidelity_power` | Fidelity exponent `λ` in `S(p,q) = F(ρ_p, ρ_q)^λ + η·tanh(s_q − s_p)` |
+| `--eta` | Weight of the hierarchical depth-ordering term `tanh(s_q − s_p)` |
+| `--lambda_pur` | Purity-ordering term weight (configured in `QuantumConfig` / CLI) |
+| `--temperature` | InfoNCE softmax temperature `τ` |
 
-### Hyperbolic Cone specific
+### DGTE-Hyperbolic specific (`src_hyperbolic/`)
 
 | Parameter | Description |
 |---|---|
 | `--hyp_dim` | Dimensionality of the Poincaré ball embedding space |
 | `--init_curvature` | Initial curvature `c` of the hyperbolic space (learned during training) |
-| `--alpha` | Weight of the angular cone term in the scoring function |
-| `--beta` | Weight of the directional alignment term |
-| `--gamma` | Weight of the aperture (cone angle) term |
-| `--eta` | Weight of the depth-ordering term |
-| `--warmup_epochs` | Epochs before aux losses (cone, depth, boundary) are activated. Set to `9999` to disable aux losses entirely |
+| `--alpha` | Weight of the hyperbolic distance (proximity) term `-α·d_B(p, q)` |
+| `--beta` | Weight of the curvature-aware directional alignment term `+β·max(0, r(p, q))³` |
+| `--gamma` | Weight of the cone containment penalty `-γ·φ(p, q)²` |
+| `--eta` | Weight of the hierarchical depth-ordering term `+η·tanh(s_q − s_p)` |
+| `--warmup_epochs` | Epochs before auxiliary geometry losses are activated. Set to `9999` to train with pure InfoNCE |
 
 ---
 
-## Quantum Cone — Commands per Dataset
+## DGTE-Quantum — Commands per Dataset
 
-> Run all commands from inside `src-quantum/`
+> Run all commands from inside `src_quantum/`
 
 ---
 
@@ -329,9 +346,9 @@ python main_infer.py \
 
 ---
 
-## Hyperbolic Cone — Commands per Dataset
+## DGTE-Hyperbolic — Commands per Dataset
 
-> Run all commands from inside `src-hyperbolic/`
+> Run all commands from inside `src_hyperbolic/`
 
 ---
 
@@ -495,7 +512,7 @@ python main_infer.py \
 Both models support `--load` to continue training from an existing checkpoint:
 
 ```bash
-# Quantum Cone — resume mesh training
+# DGTE-Quantum — resume mesh training
 python main.py \
   --dataset mesh \
   --device cuda \
@@ -515,7 +532,7 @@ python main.py \
   --log_dir logs/quantum_cone/mesh_continued \
   --load logs/quantum_cone/mesh/mesh_best.pt
 
-# Hyperbolic — resume wordnet training
+# DGTE-Hyperbolic — resume wordnet training
 python main.py \
   --dataset wordnet \
   --device cuda \
@@ -544,4 +561,4 @@ python main.py \
 3. For every query, it scores every seed node as a candidate parent and ranks them.
 4. **Console output**: prints the top good/bad prediction examples to help diagnose model quality.
 5. **Saved output**: writes `<dataset>_infer_predictions.jsonl` to `--log_dir`, containing all val and test query predictions in `gold : pred1, ..., pred10` format.
-6. **Metrics printed**: MR, MRR, R@1/5/10, Hit@k, P@k for both val and test splits.
+6. **Metrics printed**: MR, MRR, R@1/5/10, Hit@k (`Hit@1` = Accuracy in the paper), P@k, and `WuP@1` (Wu & Palmer similarity, in `src_quantum`) for both val and test splits.

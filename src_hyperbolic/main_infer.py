@@ -4,7 +4,7 @@ main_infer.py — Inference-only evaluation using a saved best checkpoint.
 Loads {dataset}_best.pt from logs/src_hyper/ and runs Val + Test evaluation
 without any training. Reuses all existing model/evaluator/data code.
 
-Run from INSIDE src_hyper/:
+Run from INSIDE src_hyperbolic/:
     python main_infer.py --dataset mesh --device cuda --hyp_dim 128 --bert_unfreeze_layers 6
 
 Run from PARENT directory:
@@ -19,7 +19,7 @@ import json
 import torch
 
 try:
-    # Module mode: python -m src_hyper.main_infer (run from parent dir)
+    # Module mode: python -m src_hyperbolic.main_infer (run from parent dir)
     from .config     import Config
     from .model      import HyperbolicConeEncoder
     from .evaluator  import evaluate
@@ -29,10 +29,10 @@ except ImportError:
     # Insert parent dir so Python sees the full src_hyper package
     import sys
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    from src_hyper.config     import Config
-    from src_hyper.model      import HyperbolicConeEncoder
-    from src_hyper.evaluator  import evaluate
-    from src_hyper.data_utils import load_dataset
+    from src_hyperbolic.config     import Config
+    from src_hyperbolic.model      import HyperbolicConeEncoder
+    from src_hyperbolic.evaluator  import evaluate
+    from src_hyperbolic.data_utils import load_dataset
 
 
 # ─────────────────────────────────────────────────────────────────────────────

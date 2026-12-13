@@ -1,7 +1,7 @@
 """
 main_infer.py — Inference-only evaluation using a saved best checkpoint.
 
-Run from INSIDE quantum_cone/:
+Run from INSIDE src_quantum/:
     python main_infer.py --dataset mesh --device cuda --state_dim 32 --state_rank 8
 """
 
@@ -20,10 +20,10 @@ try:
 except ImportError:
     import sys
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    from quantum_cone.config     import QuantumConfig
-    from quantum_cone.model      import QuantumConeEncoder
-    from quantum_cone.evaluator  import evaluate
-    from quantum_cone.data_utils import load_dataset
+    from src_quantum.config     import QuantumConfig
+    from src_quantum.model      import QuantumConeEncoder
+    from src_quantum.evaluator  import evaluate
+    from src_quantum.data_utils import load_dataset
 
 
 def _node_text(name: str, defs: dict) -> str:

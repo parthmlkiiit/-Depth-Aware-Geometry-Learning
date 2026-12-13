@@ -1,11 +1,11 @@
 """
 main.py — Entry point for Quantum Cone taxonomy expansion.
 
-Run from INSIDE quantum_cone/:
-  python main.py --dataset food --epochs 50 --device cuda
+Run from INSIDE src_quantum/:
+  python main.py --dataset science --epochs 50 --device cuda
 
 Run from PARENT directory:
-  python -m quantum_cone.main --dataset food --epochs 50 --device cuda
+  python -m src_quantum.main --dataset science --epochs 50 --device cuda
 """
 import argparse
 import os
@@ -16,8 +16,8 @@ try:
 except ImportError:
     import sys
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    from quantum_cone.config  import QuantumConfig
-    from quantum_cone.trainer import train
+    from src_quantum.config  import QuantumConfig
+    from src_quantum.trainer import train
 
 
 def parse_args() -> QuantumConfig:
