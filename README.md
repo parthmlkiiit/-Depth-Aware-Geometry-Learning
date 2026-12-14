@@ -21,6 +21,7 @@ Both variants share the same BERT encoder (`bert-base-uncased`), multi-parent In
 6. [DGTE-Hyperbolic — Commands per Dataset](#dgte-hyperbolic--commands-per-dataset)
 7. [Resuming Training from a Checkpoint](#resuming-training-from-a-checkpoint)
 8. [How Inference Works](#how-inference-works)
+9. [Testing on Different Seeds](#testing-on-different-seeds)
 
 ---
 
@@ -562,3 +563,70 @@ python main.py \
 4. **Console output**: prints the top good/bad prediction examples to help diagnose model quality.
 5. **Saved output**: writes `<dataset>_infer_predictions.jsonl` to `--log_dir`, containing all val and test query predictions in `gold : pred1, ..., pred10` format.
 6. **Metrics printed**: MR, MRR, R@1/5/10, Hit@k (`Hit@1` = Accuracy in the paper), P@k, and `WuP@1` (Wu & Palmer similarity, in `src_quantum`) for both val and test splits.
+
+---
+
+## Testing on Different Seeds
+
+Dataset splits are controlled by `SPLIT_SEED` in `dataset_split.py` (located at `src_quantum/dataset_split.py` and `src_hyperbolic/dataset_split.py`), which sets `random.seed(SPLIT_SEED)` before shuffling leaf candidates for the 80:10:10 train/val/test partition.
+
+To evaluate a dataset on a different split seed (e.g., `10`, `42`, `70`):
+
+1. **Update `SPLIT_SEED`** in `dataset_split.py` inside the corresponding model folder (`src_quantum/dataset_split.py` or `src_hyperbolic/dataset_split.py`):
+   ```python
+   SPLIT_SEED = 42  # e.g., 10, 42, 70
+   ```
+
+2. **Regenerate the split files** using `--force` (otherwise existing split files are skipped):
+   ```bash
+   python dataset_split.py --dataset <name> --force
+   # or regenerate all datasets at once:
+   python dataset_split.py --dataset all --force
+   ```
+
+3. **Train using a seed-specific `--log_dir`** so checkpoints and logs from different seeds do not overwrite each other:
+   ```bash
+   # Example (DGTE-Quantum on science, seed 42)
+   python main.py \
+     --dataset science \
+     --device cuda \
+     --state_dim 32 \
+     --state_rank 8 \
+     --fidelity_power 3.0 \
+     --eta 0.5 \
+     --temperature 0.07 \
+     --epochs 150 \
+     --batch_size 8 \
+     --accum_steps 8 \
+     --n_negatives 40 \
+     --bert_unfreeze_layers 6 \
+     --bert_lr 1e-6 \
+     --lr 3e-4 \
+     --eval_every 2 \
+     --patience 20 \
+     --log_dir logs/quantum_cone/science_seed42
+   ```
+
+4. **Run inference (or error analysis)** against that seed's checkpoint:
+   ```bash
+   python main_infer.py \
+     --dataset science \
+     --device cuda \
+     --state_dim 32 \
+     --state_rank 8 \
+     --bert_unfreeze_layers 6 \
+     --ckpt logs/quantum_cone/science_seed42/science_best.pt \
+     --log_dir logs/quantum_cone/science_seed42
+
+   # Or with detailed error analysis:
+   python main_infer_error_analysis.py \
+     --dataset science \
+     --device cuda \
+     --state_dim 32 \
+     --state_rank 8 \
+     --bert_unfreeze_layers 6 \
+     --ckpt logs/quantum_cone/science_seed42/science_best.pt \
+     --log_dir logs/quantum_cone/science_seed42
+   ```
+
+> **Note:** Training negative-sampling randomness is separately seeded via `rng = random.Random(42)` in `src_quantum/trainer.py` and `src_hyperbolic/trainer.py`. Update that value as well if you also want to vary negative-sampling order across runs.
