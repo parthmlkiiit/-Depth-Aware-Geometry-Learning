@@ -1,0 +1,355 @@
+zoology	ornithology
+zoology	entomology
+zoology	protozoology
+zoology	herpetology
+zoology	ethology
+zoology	malacology
+zoology	paleozoology
+zoology	mammalogy
+zoology	oology
+chemistry	surface chemistry
+chemistry	organic chemistry
+chemistry	geochemistry
+chemistry	radiochemistry
+chemistry	photochemistry
+chemistry	physical chemistry
+earth science	geography
+earth science	oceanography
+earth science	geology
+earth science	meteorology
+earth science	paleontology
+geography	topography
+geography	physical geography
+geography	economic geography
+geology	economic geology
+geology	stratigraphy
+geology	geophysics
+geology	paleogeology
+geology	mineralogy
+geology	hypsography
+geology	orology
+geology	speleology
+economic geology	mining geology
+science	nutrition
+science	mathematics
+science	natural science
+science	natural history
+science	social science
+science	cognitive science
+science	agrology
+science	metrology
+science	systematics
+science	architectonics
+science	linguistics
+science	metallurgy
+science	information science
+science	agronomy
+science	strategics
+science	psychology
+science	cryptanalysis
+calculus	analysis
+calculus	integral calculus
+calculus	differential calculus
+medicine	dermatology
+medicine	internal medicine
+medicine	ophthalmology
+medicine	dentistry
+medicine	immunology
+medicine	neuropsychiatry
+medicine	psychiatry
+medicine	otology
+medicine	pediatrics
+medicine	anesthesiology
+medicine	geriatrics
+medicine	obstetrics
+medicine	endocrinology
+medicine	bacteriology
+medicine	virology
+medicine	podiatry
+medicine	biomedicine
+medicine	therapeutics
+medicine	prosthetics
+medicine	rheumatology
+medicine	pharmacology
+medicine	urology
+medicine	gynecology
+medicine	space medicine
+medicine	veterinary medicine
+medicine	neurology
+medicine	cardiology
+medicine	emergency medicine
+medicine	angiology
+medicine	sports medicine
+medicine	traumatology
+medicine	forensic medicine
+medicine	gastroenterology
+medicine	epidemiology
+mathematics	pure mathematics
+mathematics	applied mathematics
+anthropology	social anthropology
+anthropology	physical anthropology
+anthropology	ethnography
+anthropology	archaeology
+social anthropology	mythology
+social anthropology	garbology
+electronics	microelectronics
+electronics	electron optics
+electronics	thermionics
+sociology	sociometry
+sociology	criminology
+sociology	psephology
+algebra	vector algebra
+algebra	matrix algebra
+algebra	quadratics
+vector algebra	decomposition
+quantum field theory	quantum chromodynamics
+quantum field theory	quantum electrodynamics
+morphology	tectonics
+morphology	petrology
+morphology	anatomy
+morphology	derivational morphology
+psychology	differential psychology
+psychology	psychometry
+psychology	comparative psychology
+psychology	applied psychology
+psychology	physiological psychology
+psychology	social psychology
+psychology	cognitive psychology
+psychology	experimental psychology
+psychology	abnormal psychology
+biotechnology	bioremediation
+biology	forestry
+biology	cytology
+biology	sociobiology
+biology	cryobiology
+biology	microbiology
+biology	exobiology
+biology	embryology
+biology	neurobiology
+biology	molecular biology
+biology	physiology
+biology	ecology
+biology	genetics
+biology	radiobiology
+biology	paleobiology
+biology	zoology
+biology	botany
+biology	morphology
+forestry	silviculture
+physics	acoustics
+physics	crystallography
+physics	mechanics
+physics	electrostatics
+physics	solid state physics
+physics	optics
+physics	cryogenics
+physics	astronomy
+physics	nuclear physics
+physics	electronics
+physics	aeronautics
+physics	electromagnetism
+physics	thermodynamics
+physics	statistical mechanics
+physics	quantum physics
+acoustics	phonetics
+acoustics	harmonics
+neuroscience	neurophysiology
+neuroscience	cognitive neuroscience
+paleobotany	paleodendrology
+life science	medical science
+life science	eugenics
+life science	dermatoglyphics
+life science	dietetics
+life science	craniology
+life science	biomedical science
+life science	biology
+life science	dysgenics
+medical science	neurology
+medical science	radiology
+medical science	medicine
+medical science	pathology
+medical science	orthopedics
+medical science	surgery
+correlation	partial correlation
+correlation	negative correlation
+correlation	curvilinear correlation
+correlation	positive correlation
+partial correlation	first order correlation
+economics	supply side economics
+economics	econometrics
+microscopic anatomy	cytology
+physical anthropology	craniometry
+analysis	fourier analysis
+cytology	cytogenetics
+genetics	genomics
+genetics	pharmacogenetics
+genetics	cytogenetics
+genomics	functional genomics
+paleontology	paleobiology
+paleontology	vertebrate paleontology
+grammar	prescriptive grammar
+grammar	descriptive grammar
+grammar	syntax
+grammar	morphology
+botany	phycology
+botany	pomology
+botany	paleobotany
+botany	pteridology
+linguistics	computational linguistics
+linguistics	descriptive linguistics
+linguistics	historical linguistics
+linguistics	neurolinguistics
+linguistics	structuralism
+linguistics	sociolinguistics
+linguistics	semantics
+linguistics	etymology
+linguistics	pragmatics
+linguistics	synchronic linguistics
+linguistics	prescriptive linguistics
+quantum physics	quantum mechanics
+quantum physics	quantum field theory
+quantum mechanics	wave mechanics
+meteorology	nephology
+meteorology	climatology
+meteorology	aerology
+dentistry	dental surgery
+dentistry	orthodontics
+dentistry	periodontics
+organic chemistry	biochemistry
+organic chemistry	phytochemistry
+psychotherapy	clinical psychology
+psychotherapy	jungian psychology
+geophysics	volcanology
+geophysics	hydrology
+geophysics	morphology
+geophysics	magnetism
+geophysics	seismology
+anatomy	osteology
+anatomy	gross anatomy
+anatomy	functional anatomy
+anatomy	neuroanatomy
+anatomy	microscopic anatomy
+anatomy	comparative anatomy
+anatomy	developmental anatomy
+anatomy	clinical anatomy
+fluid mechanics	hydrodynamics
+hydrodynamics	magnetohydrodynamics
+descriptive linguistics	morphophonemics
+descriptive linguistics	grammar
+descriptive linguistics	phonology
+taxonomy	cladistics
+paleobiology	paleozoology
+paleobiology	paleobotany
+metallurgy	powder metallurgy
+statistics	correlation
+statistics	nonparametric statistics
+applied mathematics	probability theory
+applied mathematics	statistics
+applied mathematics	linear programming
+cryobiology	cryonics
+mechanics	fluid mechanics
+mechanics	statics
+mechanics	classical mechanics
+mechanics	dynamics
+mechanics	kinematics
+mechanics	aeromechanics
+psychiatry	psychotherapy
+psychiatry	alienism
+information science	natural language processing
+information science	cybernetics
+geometry	affine geometry
+geometry	solid geometry
+geometry	spherical geometry
+geometry	projective geometry
+geometry	non euclidean geometry
+geometry	elementary geometry
+geometry	analytic geometry
+geometry	fractal geometry
+entomology	lepidopterology
+dietetics	macrobiotics
+topography	topology
+otology	audiology
+pediatrics	neonatology
+craniology	phrenology
+semantics	formal semantics
+semantics	lexical semantics
+semantics	deixis
+natural science	physics
+natural science	cosmography
+natural science	chemistry
+natural science	earth science
+natural science	life science
+cognitive psychology	psycholinguistics
+cognitive psychology	problem solving
+cognitive psychology	memory
+obstetrics	fetology
+gross anatomy	dental anatomy
+experimental psychology	behaviorism
+experimental psychology	psychophysics
+behaviorism	reflexology
+archaeology	paleography
+archaeology	protohistory
+archaeology	paleology
+archaeology	paleopathology
+archaeology	paleoethnography
+archaeology	sumerology
+archaeology	paleogeography
+archaeology	paleoclimatology
+pure mathematics	geometry
+pure mathematics	trigonometry
+pure mathematics	calculus
+pure mathematics	numerical analysis
+pure mathematics	algebra
+pure mathematics	topology
+pure mathematics	group theory
+pure mathematics	arithmetic
+molecular biology	biotechnology
+astronomy	astrophysics
+astronomy	radio astronomy
+astronomy	solar physics
+astronomy	celestial mechanics
+astronomy	astrodynamics
+biochemistry	zymology
+biochemistry	enzymology
+optics	holography
+optics	catoptrics
+pharmacology	pharmacokinetics
+pharmacology	toxicology
+pharmacology	psychopharmacology
+astrophysics	cosmology
+embryology	teratology
+social science	politics
+social science	anthropology
+social science	economics
+social science	proxemics
+social science	home economics
+social science	sociology
+social science	civics
+trigonometry	spherical trigonometry
+paleography	epigraphy
+non euclidean geometry	elliptic geometry
+non euclidean geometry	hyperbolic geometry
+climatology	bioclimatology
+politics	realpolitik
+politics	geopolitics
+neurobiology	neuroscience
+social psychology	psychodynamics
+oceanography	hydrography
+systematics	biosystematics
+systematics	taxonomy
+arithmetic	algorism
+dynamics	ballistics
+pathology	paleopathology
+group theory	galois theory
+physiology	hemodynamics
+physiology	myology
+physiology	neurophysiology
+vertebrate paleontology	paleoanthropology
+etymology	lexicostatistics
+ecology	paleoecology
+thermodynamics	thermostatics
+geopolitics	geostrategy
+criminology	penology
+aeronautics	avionics
+phonology	orthoepy
+mammalogy	primatology
